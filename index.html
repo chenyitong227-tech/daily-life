@@ -83,10 +83,35 @@
   .vision-card .lead { color: var(--muted); font-size: 13.5px; margin: 0 0 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { font-size: 13px; padding: 6px 11px; border-radius: 999px; background: var(--bg); color: #5A4D45; }
+  .chip.custom { background: var(--gold-soft); color: #7A5A30; display: inline-flex; align-items: center; gap: 4px; }
+  .chip.custom button {
+    border: 0; background: none; padding: 0 0 0 4px; font-size: 15px; line-height: 1; color: #B08A5C; cursor: pointer;
+  }
+
+  .add-card { margin-top: 12px; border-style: dashed; border-color: #E2D3C2; }
+  .add-card h3 { margin: 0 0 4px; font-size: 17px; }
+  .add-card .hint { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+  .add-card .hint.small { margin: 10px 0 0; font-size: 12px; color: var(--soft); }
+  .cat-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .cat {
+    border: 1px solid var(--line); background: var(--card); color: var(--muted); font: inherit; font-size: 13px;
+    padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .cat.active { background: var(--ink); border-color: var(--ink); color: #F5ECE3; }
+  .add-row { display: flex; gap: 8px; }
+  .add-row input { flex: 1; min-width: 0; }
+  .add-btn {
+    border: 0; background: var(--gold); color: #fff; font: inherit; font-size: 15px; font-weight: 600;
+    padding: 0 18px; border-radius: 12px; cursor: pointer;
+  }
+  .add-btn:active { opacity: .85; }
   .art.gold { background: var(--gold-soft); }
   .art.rose { background: var(--rose-soft); }
   .art.sage { background: var(--sage-soft); }
   .art.sky { background: var(--sky-soft); }
+  .art.lav { background: #EEE8F4; }
+  .feeling.wide { grid-column: span 2; }
+  .f5 { background: #EEE8F4; }
 
   .big-number { display: flex; gap: 10px; margin-bottom: 12px; }
   .big-number div { flex: 1; background: var(--bg); border-radius: 14px; padding: 10px 12px; }
@@ -237,7 +262,7 @@
           <div><b>1亿+</b><span>净资产稳定增长</span></div>
           <div><b>每天</b><span>被动收入流入</span></div>
         </div>
-        <div class="chips">
+        <div class="chips" data-cat="wealth">
           <span class="chip">比特币收益丰厚</span>
           <span class="chip">股息分红每月到账</span>
           <span class="chip">房租现金流</span>
@@ -269,7 +294,7 @@
       <div class="body">
         <h3>相邻的智能大平层</h3>
         <p class="lead">我和爸妈住在隔壁，采光很好，独立舒适又彼此照应。</p>
-        <div class="chips">
+        <div class="chips" data-cat="home">
           <span class="chip">采光很好的大平层</span>
           <span class="chip">爸妈住在隔壁</span>
           <span class="chip">很大的衣帽间</span>
@@ -309,7 +334,7 @@
       <div class="body">
         <h3>爱与家庭</h3>
         <p class="lead">我被深深爱着，家里每天都有笑声和温度。</p>
-        <div class="chips">
+        <div class="chips" data-cat="family">
           <span class="chip">老公很爱我</span>
           <span class="chip">我们每天都在一起</span>
           <span class="chip">空闲时一起去旅游</span>
@@ -317,6 +342,37 @@
           <span class="chip">儿子学习很有自驱力</span>
           <span class="chip">爸妈身体健康</span>
           <span class="chip">家人关系融洽</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 日行一善 -->
+    <div class="card vision-card">
+      <div class="art lav">
+        <svg viewBox="0 0 360 128" aria-hidden="true">
+          <circle cx="180" cy="64" r="44" fill="#FFFDFB" stroke="#C4B5D8" stroke-width="2" />
+          <ellipse cx="180" cy="64" rx="20" ry="44" fill="none" stroke="#DCD2E8" stroke-width="2" />
+          <path d="M136 64 H224 M144 42 H216 M144 86 H216" stroke="#DCD2E8" stroke-width="2" />
+          <path d="M166 58 C166 48, 178 46, 180 55 C182 46, 194 48, 194 58 C194 70, 180 78, 180 78 C180 78, 166 70, 166 58 Z" fill="#D98B7A" />
+          <g fill="#C4B5D8">
+            <path d="M96 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" />
+            <path d="M264 30 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5 z" />
+            <path d="M270 88 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z" />
+            <path d="M84 92 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z" />
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <h3>日行一善</h3>
+        <p class="lead">我每天都为世界做一点好事，善意在我身边流动。</p>
+        <div class="chips" data-cat="kind">
+          <span class="chip">每天做一件善事</span>
+          <span class="chip">真诚帮助身边的人</span>
+          <span class="chip">给别人温暖和鼓励</span>
+          <span class="chip">用财富支持公益</span>
+          <span class="chip">爱护环境和小动物</span>
+          <span class="chip">分享有用的经验</span>
+          <span class="chip">带着儿子一起行善</span>
         </div>
       </div>
     </div>
@@ -333,7 +389,7 @@
       <div class="body">
         <h3>健康生活</h3>
         <p class="lead">身体轻盈，精力稳定，每天都被好好照顾。</p>
-        <div class="chips">
+        <div class="chips" data-cat="health">
           <span class="chip">睡到 9 点自然醒</span>
           <span class="chip">每周稳定运动</span>
           <span class="chip">饮食清爽好吃</span>
@@ -343,13 +399,44 @@
       </div>
     </div>
 
+    <!-- 其他愿景（有内容时才显示） -->
+    <div class="card vision-card" id="otherCard" hidden>
+      <div class="body">
+        <h3>更多愿景</h3>
+        <p class="lead">我正在不断丰富的美好生活。</p>
+        <div class="chips" data-cat="other"></div>
+      </div>
+    </div>
+
+    <!-- 添加愿景 -->
+    <div class="card add-card">
+      <h3>添加新的愿景</h3>
+      <p class="hint">想到新的画面就写下来，用“我拥有 / 我正在”的语气。它会出现在对应的卡片里，长按或点 × 可以删除。</p>
+      <div class="cat-row" id="catRow">
+        <button type="button" class="cat active" data-cat="wealth">财富</button>
+        <button type="button" class="cat" data-cat="home">住宅</button>
+        <button type="button" class="cat" data-cat="family">家庭</button>
+        <button type="button" class="cat" data-cat="kind">日行一善</button>
+        <button type="button" class="cat" data-cat="health">健康</button>
+        <button type="button" class="cat" data-cat="other">其他</button>
+      </div>
+      <div class="add-row">
+        <input class="line" id="visionInput" maxlength="40" placeholder="例如：每年带全家去一次海岛度假" enterkeyhint="done" />
+        <button type="button" class="add-btn" id="addVisionBtn">添加</button>
+      </div>
+      <p class="hint small">新愿景保存在这台手机的浏览器里。</p>
+    </div>
+
     <div class="section-title"><h2>我理想的一天</h2><span>闭上眼睛想象</span></div>
     <div class="card timeline">
       <div class="t-item"><div class="time">9:00</div><div class="txt"><b>睡够自然醒</b><span>在很大的床上醒来，床品柔软，阳光洒进卧室，身体恢复得很好。</span></div></div>
       <div class="t-item"><div class="time">10:00</div><div class="txt"><b>查看资产</b><span>比特币收益、分红和租金都在稳定增长，心里踏实又轻松。</span></div></div>
-      <div class="t-item"><div class="time">11:00</div><div class="txt"><b>和老公在一起</b><span>一起吃早午餐、散步、聊天，计划下一次去哪里旅游。</span></div></div>
-      <div class="t-item"><div class="time">15:00</div><div class="txt"><b>陪儿子成长</b><span>儿子主动完成学习，开心地和我分享他的新发现。</span></div></div>
+      <div class="t-item"><div class="time">10:30</div><div class="txt"><b>去健身</b><span>普拉提、力量训练或游泳，出一身汗，身体轻盈又有力量。</span></div></div>
+      <div class="t-item"><div class="time">12:30</div><div class="txt"><b>和老公午餐</b><span>一起吃午饭、散步、聊天，计划下一次去哪里旅游。</span></div></div>
+      <div class="t-item"><div class="time">14:30</div><div class="txt"><b>去做慈善</b><span>参加公益活动、探访需要帮助的人，或推进我支持的慈善项目。</span></div></div>
+      <div class="t-item"><div class="time">16:30</div><div class="txt"><b>自由时光</b><span>喝杯下午茶，看书、学习投资，或和朋友见面。</span></div></div>
       <div class="t-item"><div class="time">18:30</div><div class="txt"><b>家庭晚餐</b><span>阿姨做了一桌好吃的菜，爸妈从隔壁过来，一家人有说有笑。</span></div></div>
+      <div class="t-item"><div class="time">19:30</div><div class="txt"><b>陪儿子成长</b><span>儿子已经主动完成作业，饭后我陪他读书、聊天、玩耍，听他分享今天的新发现。</span></div></div>
       <div class="t-item"><div class="time">22:30</div><div class="txt"><b>安心入睡</b><span>电子管家调好灯光和温度，我带着满足感进入梦乡。</span></div></div>
     </div>
 
@@ -359,11 +446,12 @@
       <div class="feeling f2"><b>自由感</b><span>每天醒来，时间完全由我自己安排。</span></div>
       <div class="feeling f3"><b>从容感</b><span>想要的东西，我可以自然地说：我可以。</span></div>
       <div class="feeling f4"><b>幸福感</b><span>被爱包围，我已经在理想的生活里。</span></div>
+      <div class="feeling f5 wide"><b>意义感</b><span>我的善意让世界变得更好一点，我的丰盛也在滋养更多的人。</span></div>
     </div>
 
     <div class="anchor">
       <small>一句话锚定</small>
-      <p>我拥有1亿元以上稳定增长的净资产，比特币带来丰厚收益，被动收入每天支持我的生活。我和爸妈住在相邻、采光很好的智能大平层里。老公很爱我，我们每天都在一起，空闲时一起旅游；儿子身心健康，学习有自驱力。我健康、自由、从容，被爱包围。</p>
+      <p>我拥有1亿元以上稳定增长的净资产，比特币带来丰厚收益，被动收入每天支持我的生活。我和爸妈住在相邻、采光很好的智能大平层里。老公很爱我，我们每天都在一起，空闲时一起旅游；儿子身心健康，学习有自驱力。我每天日行一善，为世界带来温暖和帮助。我健康、自由、从容，被爱包围。</p>
     </div>
   </section>
 
@@ -456,6 +544,9 @@
 
       <label class="field-label">今天靠近愿景的一个行动</label>
       <input class="line" data-field="action" placeholder="例如：研究比特币定投 20 分钟" />
+
+      <label class="field-label">今天我做的一件善事</label>
+      <input class="line" data-field="kindness" placeholder="例如：帮邻居拿快递、给公益项目捐款" />
       <div class="saved-tip" id="savedTip"></div>
     </div>
   </section>
@@ -492,7 +583,9 @@
     "我拥有自由安排时间的能力，每一天都由我选择。",
     "我感恩已经拥有的一切，也欢迎更多美好到来。",
     "我做出的每个选择，都在靠近理想的生活。",
-    "金钱、健康、爱与自由，都在我的生活里自然流动。"
+    "金钱、健康、爱与自由，都在我的生活里自然流动。",
+    "我每天都在为世界带来善意和帮助。",
+    "我给出的善意，会以更丰盛的方式回到我身边。"
   ];
 
   var tasks = [
@@ -500,6 +593,7 @@
     { id: "visual", title: "闭眼想象理想一天 3 分钟", sub: "第 1 步 · 感受已经实现的感觉" },
     { id: "reframe", title: "把一个担心改写成正面的话", sub: "第 2 步 · 消除恐惧和疑虑" },
     { id: "act", title: "做一件靠近愿景的小事", sub: "第 3 步 · 调整行为" },
+    { id: "kind", title: "日行一善", sub: "我的愿景 · 为世界做一件好事" },
     { id: "lesson", title: "把今天的不顺看作提醒", sub: "第 4 步 · 让考验引领前行" },
     { id: "grateful", title: "写下 3 件感恩的事", sub: "第 5 步 · 拥有感恩之心" },
     { id: "inspire", title: "把羡慕变成“我也正在路上”", sub: "第 6 步 · 化嫉妒为灵感" },
@@ -615,6 +709,70 @@
     });
   });
 
+  var visionKey = "manifest:customVisions";
+  var customs = [];
+  try { customs = JSON.parse(localStorage.getItem(visionKey) || "[]"); } catch (e) { customs = []; }
+  var currentCat = "wealth";
+
+  function saveCustoms() {
+    try { localStorage.setItem(visionKey, JSON.stringify(customs)); } catch (e) {}
+  }
+
+  function removeCustom(id) {
+    var item = customs.filter(function (c) { return c.id === id; })[0];
+    if (!item || !confirm("删除这条愿景？\n" + item.text)) return;
+    customs = customs.filter(function (c) { return c.id !== id; });
+    saveCustoms();
+    renderCustoms();
+  }
+
+  function renderCustoms() {
+    document.querySelectorAll(".chip.custom").forEach(function (el) { el.remove(); });
+    customs.forEach(function (c) {
+      var box = document.querySelector('.chips[data-cat="' + c.cat + '"]') || document.querySelector('.chips[data-cat="other"]');
+      var chip = document.createElement("span");
+      chip.className = "chip custom";
+      var label = document.createElement("span");
+      label.textContent = c.text;
+      var del = document.createElement("button");
+      del.type = "button";
+      del.setAttribute("aria-label", "删除");
+      del.textContent = "×";
+      del.addEventListener("click", function () { removeCustom(c.id); });
+      chip.appendChild(label);
+      chip.appendChild(del);
+      var pressTimer;
+      chip.addEventListener("touchstart", function () { pressTimer = setTimeout(function () { removeCustom(c.id); }, 650); }, { passive: true });
+      chip.addEventListener("touchend", function () { clearTimeout(pressTimer); });
+      chip.addEventListener("touchmove", function () { clearTimeout(pressTimer); });
+      box.appendChild(chip);
+    });
+    var hasOther = customs.some(function (c) { return c.cat === "other"; });
+    document.getElementById("otherCard").hidden = !hasOther;
+  }
+
+  document.querySelectorAll("#catRow .cat").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      currentCat = btn.getAttribute("data-cat");
+      document.querySelectorAll("#catRow .cat").forEach(function (b) { b.classList.toggle("active", b === btn); });
+    });
+  });
+
+  var visionInput = document.getElementById("visionInput");
+  function addVision() {
+    var text = visionInput.value.trim();
+    if (!text) { visionInput.focus(); return; }
+    customs.push({ id: Date.now().toString(36), cat: currentCat, text: text });
+    saveCustoms();
+    renderCustoms();
+    visionInput.value = "";
+    var target = document.querySelector('.chips[data-cat="' + currentCat + '"]');
+    if (target) target.closest(".card").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  document.getElementById("addVisionBtn").addEventListener("click", addVision);
+  visionInput.addEventListener("keydown", function (e) { if (e.key === "Enter") addVision(); });
+
+  renderCustoms();
   renderProgress();
 })();
 </script>
