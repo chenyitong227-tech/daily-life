@@ -69,6 +69,8 @@
 
   /* ---------- 通用 ---------- */
   .section-title { display: flex; align-items: baseline; justify-content: space-between; margin: 30px 4px 12px; }
+  .video-card { border-radius: var(--radius); overflow: hidden; background: #1E1813; aspect-ratio: 9 / 16; width: min(100%, calc(78vh * 9 / 16)); margin: 0 auto; }
+  .video-card video { width: 100%; height: 100%; display: block; object-fit: cover; background: #1E1813; }
   .section-title h2 { font-size: 19px; margin: 0; font-weight: 700; }
   .section-title span { font-size: 12px; color: var(--muted); }
   .card { background: var(--card); border-radius: var(--radius); padding: 18px; border: 1px solid var(--line); }
@@ -195,6 +197,37 @@
   }
   .done-banner.show { display: block; }
 
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .cal-head b { font-size: 16px; }
+  .cal-nav {
+    width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+    color: var(--ink); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+  }
+  .cal-nav:disabled { opacity: .35; cursor: default; }
+  .cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+  .cal-week span { font-size: 12px; color: var(--soft); padding-bottom: 4px; }
+  .cal-day {
+    aspect-ratio: 1; border: 0; border-radius: 12px; background: var(--bg); color: var(--ink);
+    font: inherit; font-size: 14px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0; position: relative;
+  }
+  .cal-day.blank { background: none; cursor: default; }
+  .cal-day.future { color: var(--soft); background: none; cursor: default; }
+  .cal-day.l1 { background: #DCE6D6; color: #3F5539; }
+  .cal-day.l2 { background: #B5C8AD; color: #2F4429; }
+  .cal-day.l3 { background: #8FA588; color: #fff; font-weight: 600; }
+  .cal-day.today { outline: 2px solid var(--gold); outline-offset: -2px; }
+  .cal-day.selected { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .cal-legend { display: flex; gap: 14px; justify-content: flex-end; margin-top: 12px; font-size: 12px; color: var(--muted); }
+  .cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .lv { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+  .lv.l1 { background: #DCE6D6; } .lv.l2 { background: #B5C8AD; } .lv.l3 { background: #8FA588; }
+  .cal-detail { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--bg); font-size: 13.5px; color: #4A3F38; }
+  .cal-detail b { display: block; font-size: 14.5px; margin-bottom: 4px; color: var(--ink); }
+  .cal-detail ul { margin: 6px 0 0; padding-left: 18px; }
+  .cal-detail li { margin: 2px 0; }
+  .cal-detail .muted { color: var(--muted); }
+
   /* ---------- 底部导航 ---------- */
   .tabbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
@@ -235,6 +268,12 @@
         <small>今日肯定语</small>
         <span id="affirmText"></span>
       </div>
+    </div>
+
+    <div class="section-title"><h2>愿景视频</h2><span>戴上耳机，沉浸 3 分钟左右</span></div>
+    <div class="video-card">
+      <video id="visionVideo" src="media/vision.mp4" poster="media/vision-poster.jpg"
+        controls playsinline preload="none"></video>
     </div>
 
     <div class="section-title"><h2>我的愿景</h2><span>每天读一遍，感受它</span></div>
@@ -524,13 +563,34 @@
       </div>
       <div>
         <h3>今日显化练习</h3>
-        <p id="progressHint">完成全部练习，记一次打卡。</p>
+        <p id="progressHint">完成任意一项，就算今天打卡。</p>
       </div>
     </div>
 
-    <div class="section-title"><h2>打卡清单</h2><span>点一下即完成</span></div>
+    <div class="section-title"><h2>打卡清单</h2><span>做任意一项即打卡</span></div>
     <div class="card" id="checklist"></div>
-    <div class="done-banner" id="doneBanner">今天的练习都完成了。你正在成为愿景里的自己。</div>
+    <div class="done-banner" id="doneBanner"></div>
+
+    <div class="section-title"><h2>打卡日历</h2><span id="calStats"></span></div>
+    <div class="card cal-card">
+      <div class="cal-head">
+        <button type="button" class="cal-nav" id="calPrev" aria-label="上个月">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <b id="calTitle"></b>
+        <button type="button" class="cal-nav" id="calNext" aria-label="下个月">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="cal-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i class="lv l1"></i>1–3 项</span>
+        <span><i class="lv l2"></i>4–6 项</span>
+        <span><i class="lv l3"></i>7 项以上</span>
+      </div>
+      <div class="cal-detail" id="calDetail"></div>
+    </div>
 
     <div class="section-title"><h2>感恩日记</h2><span>自动保存</span></div>
     <div class="card">
@@ -589,7 +649,7 @@
   ];
 
   var tasks = [
-    { id: "read", title: "读一遍我的愿景", sub: "第 1 步 · 明确愿景" },
+    { id: "read", title: "读一遍愿景，或看一遍愿景视频", sub: "第 1 步 · 明确愿景" },
     { id: "visual", title: "闭眼想象理想一天 3 分钟", sub: "第 1 步 · 感受已经实现的感觉" },
     { id: "reframe", title: "把一个担心改写成正面的话", sub: "第 2 步 · 消除恐惧和疑虑" },
     { id: "act", title: "做一件靠近愿景的小事", sub: "第 3 步 · 调整行为" },
@@ -623,23 +683,126 @@
     try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (e) {}
   }
 
-  function getDoneDays() {
-    try { return JSON.parse(localStorage.getItem("manifest:doneDays") || "[]"); } catch (e) { return []; }
+  function dayData(key) {
+    if (key === today) return state;
+    try { return JSON.parse(localStorage.getItem("manifest:" + key) || "{}"); } catch (e) { return {}; }
   }
-  function setDoneDays(list) {
-    try { localStorage.setItem("manifest:doneDays", JSON.stringify(list)); } catch (e) {}
+  function doneCount(key) {
+    var d = dayData(key);
+    return d.checks ? d.checks.length : 0;
+  }
+
+  function allCheckedDays() {
+    var days = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var m = /^manifest:(\d{4}-\d{2}-\d{2})$/.exec(localStorage.key(i));
+      if (m && m[1] !== today && doneCount(m[1]) > 0) days.push(m[1]);
+    }
+    if (state.checks.length > 0) days.push(today);
+    return days;
   }
 
   function streak() {
-    var days = getDoneDays();
-    var set = {};
-    days.forEach(function (d) { set[d] = true; });
     var cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    if (!set[keyOf(cursor)]) cursor.setDate(cursor.getDate() - 1);
+    if (doneCount(keyOf(cursor)) === 0) cursor.setDate(cursor.getDate() - 1);
     var count = 0;
-    while (set[keyOf(cursor)]) { count++; cursor.setDate(cursor.getDate() - 1); }
+    while (doneCount(keyOf(cursor)) > 0) { count++; cursor.setDate(cursor.getDate() - 1); }
     return count;
   }
+
+  var calMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+  var selectedDay = today;
+
+  function levelOf(n) { return n >= 7 ? "l3" : n >= 4 ? "l2" : n >= 1 ? "l1" : ""; }
+
+  function renderDetail() {
+    var box = document.getElementById("calDetail");
+    var parts = selectedDay.split("-");
+    var label = Number(parts[1]) + "月" + Number(parts[2]) + "日";
+    var d = dayData(selectedDay);
+    var checks = d.checks || [];
+    if (!checks.length) {
+      box.innerHTML = "<b>" + label + "</b><span class=\"muted\">" +
+        (selectedDay === today ? "今天还没有打卡，做任意一项就可以。" : "这一天没有打卡。") + "</span>";
+      return;
+    }
+    var names = tasks.filter(function (t) { return checks.indexOf(t.id) > -1; }).map(function (t) { return t.title; });
+    var f = d.fields || {};
+    var extra = [f.g1, f.g2, f.g3].filter(Boolean);
+    var html = "<b>" + label + " · 完成 " + checks.length + " 项</b><ul>";
+    names.forEach(function (n) { html += "<li></li>"; });
+    html += "</ul>";
+    box.innerHTML = html;
+    var lis = box.querySelectorAll("li");
+    names.forEach(function (n, i) { lis[i].textContent = n; });
+    if (extra.length) {
+      var p = document.createElement("div");
+      p.className = "muted";
+      p.style.marginTop = "8px";
+      p.textContent = "感恩：" + extra.join("；");
+      box.appendChild(p);
+    }
+    if (f.kindness) {
+      var k = document.createElement("div");
+      k.className = "muted";
+      k.style.marginTop = "4px";
+      k.textContent = "善事：" + f.kindness;
+      box.appendChild(k);
+    }
+  }
+
+  function renderCalendar() {
+    var y = calMonth.getFullYear(), mo = calMonth.getMonth();
+    document.getElementById("calTitle").textContent = y + "年" + (mo + 1) + "月";
+    document.getElementById("calNext").disabled =
+      y > now.getFullYear() || (y === now.getFullYear() && mo >= now.getMonth());
+
+    var grid = document.getElementById("calGrid");
+    grid.innerHTML = "";
+    var first = new Date(y, mo, 1).getDay();
+    var days = new Date(y, mo + 1, 0).getDate();
+    var monthCount = 0;
+
+    for (var b = 0; b < first; b++) {
+      var blank = document.createElement("span");
+      blank.className = "cal-day blank";
+      grid.appendChild(blank);
+    }
+    for (var d = 1; d <= days; d++) {
+      var key = y + "-" + pad(mo + 1) + "-" + pad(d);
+      var cell = document.createElement("button");
+      cell.type = "button";
+      cell.textContent = d;
+      var cls = "cal-day";
+      if (key > today) {
+        cls += " future";
+        cell.disabled = true;
+      } else {
+        var n = doneCount(key);
+        if (n > 0) { cls += " " + levelOf(n); monthCount++; }
+      }
+      if (key === today) cls += " today";
+      if (key === selectedDay) cls += " selected";
+      cell.className = cls;
+      (function (k) {
+        cell.addEventListener("click", function () { selectedDay = k; renderCalendar(); });
+      })(key);
+      grid.appendChild(cell);
+    }
+
+    document.getElementById("calStats").textContent =
+      "本月 " + monthCount + " 天 · 累计 " + allCheckedDays().length + " 天";
+    renderDetail();
+  }
+
+  document.getElementById("calPrev").addEventListener("click", function () {
+    calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1);
+    renderCalendar();
+  });
+  document.getElementById("calNext").addEventListener("click", function () {
+    calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1);
+    renderCalendar();
+  });
 
   function renderStreak() {
     var text = "连续打卡 " + streak() + " 天";
@@ -671,16 +834,18 @@
     document.getElementById("ringBar").style.strokeDashoffset = c - c * done / tasks.length;
     document.getElementById("pctText").textContent = pct + "%";
     document.getElementById("progressHint").textContent =
-      done === tasks.length ? "今天已完成打卡，真棒。" : "已完成 " + done + " / " + tasks.length + " 项，完成全部记一次打卡。";
+      done === 0 ? "完成任意一项，就算今天打卡。"
+      : done === tasks.length ? "今天全部完成，太棒了。"
+      : "今天已打卡，完成 " + done + " / " + tasks.length + " 项。";
 
-    var days = getDoneDays();
-    var idx = days.indexOf(today);
-    if (done === tasks.length && idx === -1) days.push(today);
-    if (done !== tasks.length && idx > -1) days.splice(idx, 1);
-    setDoneDays(days);
+    var banner = document.getElementById("doneBanner");
+    banner.textContent = done === tasks.length
+      ? "今天的练习全部完成。你正在成为愿景里的自己。"
+      : "今天已打卡。每一个小行动，都在让愿景靠近。";
+    banner.classList.toggle("show", done > 0);
 
-    document.getElementById("doneBanner").classList.toggle("show", done === tasks.length);
     renderStreak();
+    renderCalendar();
   }
 
   var tip = document.getElementById("savedTip");
@@ -691,6 +856,7 @@
     el.addEventListener("input", function () {
       state.fields[f] = el.value;
       save();
+      if (selectedDay === today) renderDetail();
       tip.textContent = "已保存";
       clearTimeout(tipTimer);
       tipTimer = setTimeout(function () { tip.textContent = ""; }, 1200);
@@ -701,6 +867,7 @@
   tabs.forEach(function (btn) {
     btn.addEventListener("click", function () {
       var name = btn.getAttribute("data-tab");
+      document.getElementById("visionVideo").pause();
       tabs.forEach(function (b) { b.classList.toggle("active", b === btn); });
       document.querySelectorAll(".tab-page").forEach(function (p) {
         p.classList.toggle("active", p.id === "page-" + name);
